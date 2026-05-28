@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Advanced Mini CRM</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      padding:40px;
+    }
+
+    h1{
+      text-align:center;
+      color:#60a5fa;
+      margin-bottom:40px;
+      font-size:42px;
+    }
+
+    .container{
+      max-width:1300px;
+      margin:auto;
+    }
+
+    /* Dashboard */
+
+    .dashboard{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+      margin-bottom:40px;
+    }
+
+    .dashboard-card{
+      background:#1e293b;
+      padding:30px;
+      border-radius:20px;
+      text-align:center;
+      transition:0.3s;
+      box-shadow:0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    .dashboard-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .dashboard-card h2{
+      font-size:40px;
+      color:#60a5fa;
+    }
+
+    .dashboard-card p{
+      margin-top:10px;
+      color:#cbd5e1;
+    }
+
+    /* Main Layout */
+
+    .main{
+      display:grid;
+      grid-template-columns:1fr 2fr;
+      gap:30px;
+    }
+
+    /* Form */
+
+    .form-card{
+      background:#1e293b;
+      padding:30px;
+      border-radius:20px;
+      height:fit-content;
+    }
+
+    .form-card h2{
+      margin-bottom:25px;
+      color:#60a5fa;
+    }
+
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+    }
+
+    input,
+    select,
+    textarea{
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      background:#334155;
+      color:white;
+      font-size:15px;
+      outline:none;
+    }
+
+    textarea{
+      resize:none;
+    }
+
+    button{
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      background:#3b82f6;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:600;
+    }
+
+    button:hover{
+      background:#2563eb;
+    }
+
+    /* Table */
+
+    .table-card{
+      background:#1e293b;
+      padding:30px;
+      border-radius:20px;
+      overflow-x:auto;
+    }
+
+    .table-card h2{
+      margin-bottom:20px;
+      color:#60a5fa;
+    }
+
+    .search-box{
+      margin-bottom:20px;
+    }
+
+    .search-box input{
+      width:100%;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+    }
+
+    th{
+      background:#2563eb;
+      padding:15px;
+      text-align:center;
+    }
+
+    td{
+      padding:15px;
+      text-align:center;
+      border-bottom:1px solid #334155;
+    }
+
+    tr:hover{
+      background:#334155;
+    }
+
+    /* Status */
+
+    .status{
+      padding:6px 14px;
+      border-radius:20px;
+      font-size:13px;
+      font-weight:600;
+    }
+
+    .new{
+      background:#facc15;
+      color:black;
+    }
+
+    .contacted{
+      background:#06b6d4;
+      color:black;
+    }
+
+    .converted{
+      background:#22c55e;
+      color:black;
+    }
+
+    /* Buttons */
+
+    .action-btn{
+      padding:8px 14px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:13px;
+      margin:2px;
+    }
+
+    .delete{
+      background:#ef4444;
+      color:white;
+    }
+
+    .edit{
+      background:#f59e0b;
+      color:black;
+    }
+
+    .action-btn:hover{
+      opacity:0.8;
+    }
+
+    /* Footer */
+
+    footer{
+      text-align:center;
+      margin-top:40px;
+      color:#94a3b8;
+    }
+
+    /* Responsive */
+
+    @media(max-width:900px){
+
+      .main{
+        grid-template-columns:1fr;
+      }
+
+      table{
+        font-size:14px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Client Lead Management System (Mini CRM)</h1>
+
+    <!-- Dashboard -->
+
+    <div class="dashboard">
+
+      <div class="dashboard-card">
+        <h2 id="totalLeads">0</h2>
+        <p>Total Leads</p>
+      </div>
+
+      <div class="dashboard-card">
+        <h2 id="newLeads">0</h2>
+        <p>New Leads</p>
+      </div>
+
+      <div class="dashboard-card">
+        <h2 id="contactedLeads">0</h2>
+        <p>Contacted</p>
+      </div>
+
+      <div class="dashboard-card">
+        <h2 id="convertedLeads">0</h2>
+        <p>Converted</p>
+      </div>
+
+    </div>
+
+    <!-- Main -->
+
+    <div class="main">
+
+      <!-- Form -->
+
+      <div class="form-card">
+
+        <h2>Add Lead</h2>
+
+        <form id="leadForm">
+
+          <input type="text" id="name" placeholder="Client Name" required>
+
+          <input type="email" id="email" placeholder="Client Email" required>
+
+          <input type="text" id="phone" placeholder="Phone Number" required>
+
+          <input type="text" id="source" placeholder="Lead Source" required>
+
+          <select id="status">
+
+            <option value="new">New</option>
+
+            <option value="contacted">Contacted</option>
+
+            <option value="converted">Converted</option>
+
+          </select>
+
+          <textarea id="notes" rows="4"
+            placeholder="Notes / Follow-up Details"></textarea>
+
+          <button type="submit">Save Lead</button>
+
+        </form>
+
+      </div>
+
+      <!-- Table -->
+
+      <div class="table-card">
+
+        <h2>Lead Records</h2>
+
+        <div class="search-box">
+
+          <input type="text" id="search"
+            placeholder="Search by client name...">
+
+        </div>
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>Name</th>
+
+              <th>Email</th>
+
+              <th>Phone</th>
+
+              <th>Source</th>
+
+              <th>Status</th>
+
+              <th>Notes</th>
+
+              <th>Actions</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody id="leadTable">
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+    <footer>
+
+      <p>© 2026 Mini CRM System | Internship Task Project</p>
+
+    </footer>
+
+  </div>
+
+  <script>
+
+    const form = document.getElementById("leadForm");
+    const table = document.getElementById("leadTable");
+    const searchInput = document.getElementById("search");
+
+    let leads = [];
+    let editIndex = -1;
+
+    form.addEventListener("submit", function(e){
+
+      e.preventDefault();
+
+      const lead = {
+
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        source: document.getElementById("source").value,
+        status: document.getElementById("status").value,
+        notes: document.getElementById("notes").value
+
+      };
+
+      if(editIndex === -1){
+
+        leads.push(lead);
+
+      }else{
+
+        leads[editIndex] = lead;
+        editIndex = -1;
+
+      }
+
+      form.reset();
+
+      displayLeads(leads);
+
+      updateDashboard();
+
+    });
+
+    function displayLeads(data){
+
+      table.innerHTML = "";
+
+      data.forEach((lead,index)=>{
+
+        table.innerHTML += `
+
+          <tr>
+
+            <td>${lead.name}</td>
+
+            <td>${lead.email}</td>
+
+            <td>${lead.phone}</td>
+
+            <td>${lead.source}</td>
+
+            <td>
+
+              <span class="status ${lead.status}">
+                ${lead.status}
+              </span>
+
+            </td>
+
+            <td>${lead.notes}</td>
+
+            <td>
+
+              <button class="action-btn edit"
+                onclick="editLead(${index})">
+
+                Edit
+
+              </button>
+
+              <button class="action-btn delete"
+                onclick="deleteLead(${index})">
+
+                Delete
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        `;
+
+      });
+
+    }
+
+    function deleteLead(index){
+
+      leads.splice(index,1);
+
+      displayLeads(leads);
+
+      updateDashboard();
+
+    }
+
+    function editLead(index){
+
+      const lead = leads[index];
+
+      document.getElementById("name").value = lead.name;
+      document.getElementById("email").value = lead.email;
+      document.getElementById("phone").value = lead.phone;
+      document.getElementById("source").value = lead.source;
+      document.getElementById("status").value = lead.status;
+      document.getElementById("notes").value = lead.notes;
+
+      editIndex = index;
+
+    }
+
+    function updateDashboard(){
+
+      document.getElementById("totalLeads").innerText =
+      leads.length;
+
+      document.getElementById("newLeads").innerText =
+      leads.filter(l => l.status === "new").length;
+
+      document.getElementById("contactedLeads").innerText =
+      leads.filter(l => l.status === "contacted").length;
+
+      document.getElementById("convertedLeads").innerText =
+      leads.filter(l => l.status === "converted").length;
+
+    }
+
+    searchInput.addEventListener("keyup", function(){
+
+      const value = searchInput.value.toLowerCase();
+
+      const filtered = leads.filter(lead =>
+        lead.name.toLowerCase().includes(value)
+      );
+
+      displayLeads(filtered);
+
+    });
+
+  </script>
+
+</body>
+
+</html>
